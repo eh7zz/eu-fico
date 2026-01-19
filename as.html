@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EU FICO — Livro</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+
+body{
+  background:#0b0b10;
+  color:#eaeaf0;
+  font-family:'Segoe UI',system-ui,sans-serif;
+}
+
+.book{
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  position:relative;
+}
+
+.pages{
+  display:flex;
+  width:500vw;
+  height:100%;
+  transition:transform 1s cubic-bezier(.77,0,.18,1);
+}
+
+.page{
+  width:100vw;
+  height:100vh;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:40px;
+  position:relative;
+}
+
+.page p{
+  font-size:22px;
+  line-height:1.8;
+  max-width:700px;
+  z-index:2;
+}
+
+#controls{
+  position:absolute;
+  bottom:40px;
+  width:100%;
+  display:flex;
+  justify-content:center;
+}
+
+button{
+  padding:14px 36px;
+  border:none;
+  border-radius:40px;
+  background:#c94b6a;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* ========================= */
+/* MINI CORAÇÕES */
+/* ========================= */
+
+.mini-hearts{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.mini-hearts span{
+  position:absolute;
+  color:#ff6f91;
+  opacity:.35;
+}
+
+/* ========================= */
+/* CORAÇÃO FINAL */
+/* ========================= */
+
+.final{
+  background:#06060a;
+}
+
+.heart-wrapper{
+  position:relative;
+  width:300px;
+  height:270px;
+  animation:pulse 3s ease-in-out infinite;
+}
+
+.heart-wrapper::before,
+.heart-wrapper::after{
+  content:"";
+  position:absolute;
+  width:150px;
+  height:230px;
+  border:3px solid #ff6f91;
+  border-radius:150px 150px 0 0;
+  top:0;
+}
+
+.heart-wrapper::before{
+  left:150px;
+  transform:rotate(-45deg);
+  transform-origin:0 100%;
+}
+
+.heart-wrapper::after{
+  left:0;
+  transform:rotate(45deg);
+  transform-origin:100% 100%;
+}
+
+.heart-text{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  font-size:28px;
+  line-height:1.4;
+  z-index:2;
+}
+
+.heart-text strong{
+  color:#ff9bb3;
+  font-size:32px;
+}
+
+/* ========================= */
+/* ANIMAÇÕES */
+/* ========================= */
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
+
+.fall{
+  position:absolute;
+  top:-20px;
+  font-size:22px;
+  animation:fall 4s linear forwards;
+  pointer-events:none
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="book">
+  <div class="pages" id="pages">
+
+    <section class="page" style="background:#0f1020">
+      <div class="mini-hearts"></div>
+      <p>Às vezes, o silêncio diz mais do que qualquer palavra.</p>
+    </section>
+
+    <section class="page" style="background:#13132a">
+      <div class="mini-hearts"></div>
+      <p>Três meses não são só tempo.<br>São escolhas feitas em silêncio.</p>
+    </section>
+
+    <section class="page" style="background:#0e0e18">
+      <div class="mini-hearts"></div>
+      <p>Eu pensei em ir.<br>Mas ficar foi mais forte.</p>
+    </section>
+
+    <section class="page" style="background:#141425">
+      <div class="mini-hearts"></div>
+      <p>Eu fico quando o dia pesa.<br>Eu fico quando você duvida.<br>Eu fico porque amar você é escolha.</p>
+    </section>
+
+    <!-- PÁGINA FINAL -->
+    <section class="page final">
+      <div class="heart-wrapper">
+        <div class="heart-text">
+          Feliz 3 meses,<br>
+          <strong>Kethelly</strong>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="controls">
+    <button id="next">Virar Página</button>
+  </div>
+</div>
+
+<script>
+const pages = document.getElementById('pages');
+const btn = document.getElementById('next');
+let index = 0;
+const total = 5;
+
+btn.onclick = () => {
+  if(index < total - 1){
+    index++;
+    pages.style.transform = `translateX(-${index * 100}vw)`;
+  } else {
+    btn.style.display = 'none';
+    dropLove();
+  }
+};
+
+function dropLove(){
+  const s=['❤️','🌸','💐','💗'];
+  for(let i=0;i<28;i++){
+    const d=document.createElement('div');
+    d.className='fall';
+    d.innerText=s[Math.floor(Math.random()*s.length)];
+    d.style.left=Math.random()*100+'vw';
+    d.style.animationDuration=3+Math.random()*2+'s';
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),5000);
+  }
+}
+
+function spawnMiniHearts(){
+  document.querySelectorAll('.mini-hearts').forEach(container=>{
+    container.innerHTML='';
+    for(let i=0;i<14;i++){
+      const h=document.createElement('span');
+      h.textContent='♡';
+      h.style.top=Math.random()*100+'%';
+      h.style.left=Math.random()*100+'%';
+      h.style.fontSize=10+Math.random()*10+'px';
+      container.appendChild(h);
+    }
+  });
+}
+
+spawnMiniHearts();
+</script>
+
+</body>
+</html>
+
